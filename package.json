@@ -1,0 +1,62 @@
+{
+  "name": "redline-bay",
+  "productName": "REDLINE BAY",
+  "version": "1.0.0",
+  "description": "REDLINE BAY — Тактический 3D Extraction-шутер с прокачкой убежища, взломом хранилищ и кооперативом по локальной сети (LAN / Wi-Fi).",
+  "main": "dist-electron/main.cjs",
+  "author": "Кирилл (vdrugg)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:electron": "esbuild src/electron/main.ts src/electron/preload.ts --bundle --platform=node --format=cjs --outdir=dist-electron --out-extension:.js=.cjs --external:electron --external:ws",
+    "build": "npm run build:web && npm run build:electron",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
+    "test": "vitest run",
+    "dist:dir": "npm run build && electron-builder --win dir --publish never",
+    "dist": "npm run build && electron-builder --win portable --publish never"
+  },
+  "dependencies": {
+    "three": "^0.172.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.172.0",
+    "@types/ws": "^8.5.14",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.vdrugg.redlinebay",
+    "productName": "REDLINE BAY",
+    "compression": "normal",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist-web/**/*",
+      "public/assets/art/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "public/assets/art/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "REDLINE-BAY-${version}-portable.exe"
+    }
+  }
+}
